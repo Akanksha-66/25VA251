@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+            padding:40px;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:30px;
+            color:#333;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:16px;
+        }
+
+        button{
+            padding:12px 20px;
+            margin:5px;
+            border:none;
+            border-radius:5px;
+            background:#007bff;
+            color:white;
+            cursor:pointer;
+            font-size:15px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        #output{
+            margin-top:30px;
+            background:#f9f9f9;
+            padding:20px;
+            border-radius:5px;
+            border:1px solid #ddd;
+        }
+
+        .employee-card{
+            background:white;
+            padding:15px;
+            margin-bottom:15px;
+            border-left:5px solid #007bff;
+            box-shadow:0 0 5px rgba(0,0,0,0.1);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Employee Management System</h1>
+
+        <!-- Form Inputs -->
+
+        <input type="text" id="name" placeholder="Enter Employee Name">
+
+        <input type="text" id="id" placeholder="Enter Employee ID">
+
+        <input type="number" id="salary" placeholder="Enter Salary">
+
+        <input type="text" id="department" placeholder="Enter Department">
+
+        <!-- Buttons -->
+
+        <button onclick="addEmployee()">Add Employee</button>
+
+        <button onclick="displayEmployees()">Display All</button>
+
+        <button onclick="filterEmployees()">Salary > ₹50,000</button>
+
+        <button onclick="totalSalary()">Total Salary</button>
+
+        <button onclick="averageSalary()">Average Salary</button>
+
+        <button onclick="countDepartment()">Count Department</button>
+
+        <!-- Output -->
+
+        <div id="output"></div>
+
+    </div>
+
+    <script>
+
+        // Array to store employees
+
+        let employees = [];
+
+        // Add Employee
+
+        function addEmployee(){
+
+            let name = document.getElementById("name").value;
+            let id = document.getElementById("id").value;
+            let salary = Number(document.getElementById("salary").value);
+            let department = document.getElementById("department").value;
+
+            // Employee object
+
+            let employee = {
+                name:name,
+                id:id,
+                salary:salary,
+                department:department
+            };
+
+            employees.push(employee);
+
+            alert("Employee Added Successfully");
+
+            // Clear inputs
+
+            document.getElementById("name").value = "";
+            document.getElementById("id").value = "";
+            document.getElementById("salary").value = "";
+            document.getElementById("department").value = "";
+        }
+
+        // Display Employees
+
+        function displayEmployees(){
+
+            let output = document.getElementById("output");
+
+            output.innerHTML = "<h2>All Employees</h2>";
+
+            employees.forEach(function(emp){
+
+                output.innerHTML += `
+                    <div class="employee-card">
+                        <p><strong>Name:</strong> ${emp.name}</p>
+                        <p><strong>ID:</strong> ${emp.id}</p>
+                        <p><strong>Salary:</strong> ₹${emp.salary}</p>
+                        <p><strong>Department:</strong> ${emp.department}</p>
+                    </div>
+                `;
+            });
+
+        }
+
+        // Filter Employees
+
+        function filterEmployees(){
+
+            let output = document.getElementById("output");
+
+            let filtered = employees.filter(emp => emp.salary > 50000);
+
+            output.innerHTML = "<h2>Employees with Salary > ₹50,000</h2>";
+
+            filtered.forEach(function(emp){
+
+                output.innerHTML += `
+                    <div class="employee-card">
+                        <p><strong>Name:</strong> ${emp.name}</p>
+                        <p><strong>Salary:</strong> ₹${emp.salary}</p>
+                    </div>
+                `;
+            });
+
+        }
+
+        // Total Salary
+
+        function totalSalary(){
+
+            let total = 0;
+
+            employees.forEach(function(emp){
+                total += emp.salary;
+            });
+
+            document.getElementById("output").innerHTML = `
+                <h2>Total Salary Payout</h2>
+                <p>Total Salary = ₹${total}</p>
+            `;
+        }
+
+        // Average Salary
+
+        function averageSalary(){
+
+            let total = 0;
+
+            employees.forEach(function(emp){
+                total += emp.salary;
+            });
+
+            let avg = total / employees.length;
+
+            document.getElementById("output").innerHTML = `
+                <h2>Average Salary</h2>
+                <p>Average Salary = ₹${avg.toFixed(2)}</p>
+            `;
+        }
+
+        // Count Department
+
+        function countDepartment(){
+
+            let dept = prompt("Enter Department Name:");
+
+            let count = 0;
+
+            employees.forEach(function(emp){
+
+                if(emp.department.toLowerCase() === dept.toLowerCase()){
+                    count++;
+                }
+
+            });
+
+            document.getElementById("output").innerHTML = `
+                <h2>Department Count</h2>
+                <p>${dept} Department has ${count} employee(s).</p>
+            `;
+        }
+
+    </script>
+
+</body>
+</html>
